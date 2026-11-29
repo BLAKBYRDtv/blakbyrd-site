@@ -1,0 +1,8 @@
+{
+  "name": "floral-leaf-ea62",
+  "compatibility_date": "2026-10-08",
+  "assets": {
+    "directory": ".",
+    "not_found_handling": "404-page"
+  }
+}
