@@ -34,7 +34,7 @@
   if (bill) {
     var slides = [].slice.call(bill.querySelectorAll(".bill-slide"));
     var cards = [].slice.call(bill.querySelectorAll(".deck-card"));
-    var ambs = [].slice.call(bill.querySelectorAll(".bill-amb img"));
+    var ambs = [].slice.call(bill.querySelectorAll(".bill-amb > img, .bill-amb > video"));
     var tabs = [].slice.call(bill.querySelectorAll(".bill-tab"));
     var pauseBtn = bill.querySelector(".bill-pause");
     var n = slides.length, cur = 0, timer = null, dwell = 7000;
@@ -49,7 +49,10 @@
         s.setAttribute("aria-hidden", k === cur ? "false" : "true");
         s.querySelectorAll("a,button").forEach(function (el) { el.tabIndex = k === cur ? 0 : -1; });
       });
-      ambs.forEach(function (a, k) { a.classList.toggle("on", k === cur); });
+      ambs.forEach(function (a, k) {
+        a.classList.toggle("on", k === cur);
+        if (a.tagName === "VIDEO") { if (k === cur && !reduce) { var pr = a.play(); if (pr && pr.catch) pr.catch(function () {}); } else a.pause(); }
+      });
       tabs.forEach(function (t, k) {
         t.classList.remove("on");
         t.setAttribute("aria-selected", k === cur ? "true" : "false");
@@ -119,6 +122,20 @@
     if (!reduce) bill.classList.add("auto");
     show(0);
     schedule();
+  }
+
+  // Premiere countdown chips
+  var prem = [].slice.call(doc.querySelectorAll("[data-premiere]"));
+  if (prem.length) {
+    var tick = function () {
+      prem.forEach(function (el) {
+        var ms = Date.parse(el.getAttribute("data-premiere")) - Date.now();
+        if (ms <= 0) { el.textContent = el.getAttribute("data-after") || "Out now"; return; }
+        var m = Math.floor(ms / 60000), d = Math.floor(m / 1440), h = Math.floor((m % 1440) / 60), mm = m % 60;
+        el.textContent = "World premiere in " + (d ? d + "d " : "") + h + "h " + mm + "m · Fri 12 PM ET";
+      });
+    };
+    tick(); setInterval(tick, 30000);
   }
 
   // Rows: arrow buttons
