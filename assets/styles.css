@@ -1331,3 +1331,14 @@ a.single:hover .single-art, a.single:focus-visible .single-art { transform: tran
 .mv-copy .bill-actions { margin-top: 20px; }
 @media (max-width: 860px) { .mv-feature { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) { .chip.premiere::before { animation: none; } .mv-art img { transition: none; } }
+
+/* ===== Accessibility layer (WCAG 2.1 AA) — Dec 2026 ===== */
+/* "Streaming" flags: black type on the orange reads at 6.7:1 (white was 3.1:1) */
+.tile-flag.live { color: #000; }
+/* Footer / small grey text: one step lighter so it reads on black */
+:root { --dim: #9b99a5; }
+.footer-bottom, .footer-bottom span { color: #9b99a5; }
+/* Links inside sentences are underlined so they don't rely on colour alone */
+p a, .row-note a, .news-body a, .footer-bottom span > a { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+/* Keyboard focus is always visible */
+:focus-visible { outline: 2px solid #ff5a1f; outline-offset: 3px; }

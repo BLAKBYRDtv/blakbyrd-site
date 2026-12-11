@@ -55,7 +55,7 @@
       });
       tabs.forEach(function (t, k) {
         t.classList.remove("on");
-        t.setAttribute("aria-selected", k === cur ? "true" : "false");
+        t.setAttribute("aria-pressed", k === cur ? "true" : "false");
       });
       void bill.offsetWidth; // restart the progress animation
       tabs[cur].classList.add("on");
